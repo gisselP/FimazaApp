@@ -25,6 +25,7 @@
         android:layout_marginBottom="40dp" />
 
     <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/tilUsuario"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:hint="Usuario"
@@ -43,12 +44,13 @@
             android:textColor="#FFFFFF"
             android:textColorHint="#888888"
             android:textSize="24sp"
-            android:lineSpacingExtra="30sp"
+            android:lineSpacingExtra="4dp"
             android:inputType="text" />
 
     </com.google.android.material.textfield.TextInputLayout>
 
     <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/tilContrasena"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:hint="Contraseña"
@@ -69,7 +71,7 @@
             android:textColor="#FFFFFF"
             android:textColorHint="#888888"
             android:textSize="24sp"
-            android:lineSpacingExtra="30sp"
+            android:lineSpacingExtra="4dp"
             android:inputType="textPassword" />
 
     </com.google.android.material.textfield.TextInputLayout>

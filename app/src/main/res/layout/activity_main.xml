@@ -34,6 +34,9 @@
         android:layout_width="wrap_content"
         android:layout_height="match_parent"
         android:layout_gravity="start"
+        android:background="#16213E"
+        app:itemIconTint="#C8F135"
+        app:itemTextColor="#FFFFFF"
         app:menu="@menu/nav_menu" />
 
 </androidx.drawerlayout.widget.DrawerLayout>

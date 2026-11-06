@@ -45,6 +45,11 @@ class MainActivity : AppCompatActivity() {
                         .replace(R.id.fragmentContainer, InicioFragment())
                         .commit()
                 }
+                R.id.nav_reservas -> {
+                    supportFragmentManager.beginTransaction()
+                        .replace(R.id.fragmentContainer, ReservasFragment())
+                        .commit()
+                }
                 R.id.nav_nosotros -> {
                     supportFragmentManager.beginTransaction()
                         .replace(R.id.fragmentContainer, NosotrosFragment())

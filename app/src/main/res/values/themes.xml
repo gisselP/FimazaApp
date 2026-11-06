@@ -4,4 +4,25 @@
     </style>
 
     <style name="Theme.FIMAZAAPP" parent="Base.Theme.FIMAZAAPP" />
+
+    <style name="Widget.Fimaza.TextInputLayout" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxStrokeColor">@color/input_stroke</item>
+        <item name="boxBackgroundColor">#1E1E1E</item>
+        <item name="hintTextColor">#C8F135</item>
+        <item name="boxStrokeWidth">1dp</item>
+        <item name="boxStrokeWidthFocused">2dp</item>
+    </style>
+
+    <style name="Widget.Fimaza.TextInputLayout.Dropdown" parent="Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
+        <item name="boxStrokeColor">@color/input_stroke</item>
+        <item name="boxBackgroundColor">#1E1E1E</item>
+        <item name="hintTextColor">#C8F135</item>
+        <item name="boxStrokeWidth">1dp</item>
+        <item name="boxStrokeWidthFocused">2dp</item>
+    </style>
+
+    <style name="Widget.Fimaza.TextInputEditText" parent="Widget.Material3.TextInputEditText.OutlinedBox">
+        <item name="android:textColor">#FFFFFF</item>
+        <item name="android:textColorHint">#888888</item>
+    </style>
 </resources>
