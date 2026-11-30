@@ -37,6 +37,7 @@
         android:background="#16213E"
         app:itemIconTint="#C8F135"
         app:itemTextColor="#FFFFFF"
+        app:headerLayout="@layout/nav_header"
         app:menu="@menu/nav_menu" />
 
 </androidx.drawerlayout.widget.DrawerLayout>

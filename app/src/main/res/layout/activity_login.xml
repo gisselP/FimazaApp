@@ -25,10 +25,10 @@
         android:layout_marginBottom="40dp" />
 
     <com.google.android.material.textfield.TextInputLayout
-        android:id="@+id/tilUsuario"
+        android:id="@+id/tilCorreo"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Usuario"
+        android:hint="Correo"
         android:layout_marginBottom="16dp"
         app:boxStrokeColor="@color/input_stroke"
         app:boxStrokeWidth="1.5dp"
@@ -38,14 +38,14 @@
         style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
 
         <com.google.android.material.textfield.TextInputEditText
-            android:id="@+id/etUsuario"
+            android:id="@+id/etCorreo"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:textColor="#FFFFFF"
             android:textColorHint="#888888"
             android:textSize="24sp"
             android:lineSpacingExtra="4dp"
-            android:inputType="text" />
+            android:inputType="textEmailAddress" />
 
     </com.google.android.material.textfield.TextInputLayout>
 
@@ -84,5 +84,15 @@
         android:textColor="#111111"
         android:textSize="24sp"
         android:backgroundTint="#C8F135" />
+
+    <TextView
+        android:id="@+id/tvIrRegistro"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:padding="8dp"
+        android:text="¿No tienes cuenta? Regístrate"
+        android:textColor="#C8F135"
+        android:textSize="18sp" />
 
 </LinearLayout>

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "489617615934",
+    "project_id": "fimazaapp-c9fe1",
+    "storage_bucket": "fimazaapp-c9fe1.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:489617615934:android:e08fc28567edee4719b56f",
+        "android_client_info": {
+          "package_name": "com.example.fimazaapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB3ihn636Q-wFIof0QEJUeaaMsg_L5lGA8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
