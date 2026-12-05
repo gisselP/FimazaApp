@@ -35,7 +35,7 @@
                     android:layout_height="wrap_content"
                     android:text="Fimaza Runner"
                     android:textColor="#111111"
-                    android:textSize="28sp"
+                    android:textSize="24sp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -43,27 +43,55 @@
                     android:layout_height="wrap_content"
                     android:text="Lo nuevo de la temporada"
                     android:textColor="#333333"
-                    android:textSize="24sp"
-                    android:lineSpacingExtra="30sp" />
+                    android:textSize="14sp" />
 
             </LinearLayout>
 
         </LinearLayout>
 
-        <!-- Sección populares -->
+        <!-- Sección: Sobre Fimaza -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#1E1E1E"
+            android:padding="16dp"
+            android:layout_marginBottom="24dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="¿Quiénes somos?"
+                android:textColor="#C8F135"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="8dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Fimaza es una marca peruana de calzado deportivo ubicada en Carabayllo, Lima. Combinamos estilo urbano con tecnología de punta para ofrecerte el mejor rendimiento y comodidad."
+                android:textColor="#CCCCCC"
+                android:textSize="14sp"
+                android:lineSpacingExtra="4dp" />
+
+        </LinearLayout>
+
+        <!-- Sección: Populares -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Populares"
             android:textColor="#FFFFFF"
-            android:textSize="28sp"
+            android:textSize="20sp"
             android:textStyle="bold"
-            android:layout_marginBottom="16dp" />
+            android:layout_marginBottom="12dp" />
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal">
+            android:orientation="horizontal"
+            android:layout_marginBottom="24dp">
 
             <LinearLayout
                 android:layout_width="0dp"
@@ -84,8 +112,7 @@
                     android:layout_height="wrap_content"
                     android:text="Fimaza Street"
                     android:textColor="#FFFFFF"
-                    android:textSize="24sp"
-                    android:lineSpacingExtra="30sp"
+                    android:textSize="14sp"
                     android:textStyle="bold"
                     android:padding="10dp" />
 
@@ -110,12 +137,106 @@
                     android:layout_height="wrap_content"
                     android:text="Fimaza Retro"
                     android:textColor="#FFFFFF"
-                    android:textSize="24sp"
-                    android:lineSpacingExtra="30sp"
+                    android:textSize="14sp"
                     android:textStyle="bold"
                     android:padding="10dp" />
 
             </LinearLayout>
+
+        </LinearLayout>
+
+        <!-- Sección: Por qué elegirnos -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="¿Por qué elegirnos?"
+            android:textColor="#FFFFFF"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="12dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#1E1E1E"
+            android:padding="16dp"
+            android:layout_marginBottom="8dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="✔  Calidad garantizada en cada par"
+                android:textColor="#CCCCCC"
+                android:textSize="14sp"
+                android:layout_marginBottom="8dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="✔  Envíos a toda Lima"
+                android:textColor="#CCCCCC"
+                android:textSize="14sp"
+                android:layout_marginBottom="8dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="✔  Atención personalizada"
+                android:textColor="#CCCCCC"
+                android:textSize="14sp"
+                android:layout_marginBottom="8dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="✔  Precios accesibles sin sacrificar estilo"
+                android:textColor="#CCCCCC"
+                android:textSize="14sp" />
+
+        </LinearLayout>
+
+        <!-- Sección: Contacto rápido -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#1E1E1E"
+            android:padding="16dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Contáctanos"
+                android:textColor="#C8F135"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="8dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="📍 Madreselvas 395, Carabayllo, Lima"
+                android:textColor="#CCCCCC"
+                android:textSize="14sp"
+                android:layout_marginBottom="4dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="📞 +51 999 888 777"
+                android:textColor="#CCCCCC"
+                android:textSize="14sp"
+                android:layout_marginBottom="4dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="✉  contacto@fimaza.com"
+                android:textColor="#CCCCCC"
+                android:textSize="14sp" />
 
         </LinearLayout>
 

@@ -41,7 +41,7 @@ class NosotrosFragment : Fragment() {
                 rv.adapter = IntegranteAdapter(lista)
             }
 
-        val ubicacion = LatLng(-11.8788, -77.0197)
+        val ubicacion = LatLng(-11.8999, -77.0373)
         val mapaFragment = SupportMapFragment.newInstance()
         childFragmentManager.beginTransaction()
             .replace(R.id.mapaContainer, mapaFragment)

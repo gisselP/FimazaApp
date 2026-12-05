@@ -48,6 +48,11 @@ class ContactosFragment : Fragment() {
                 return@setOnClickListener
             }
 
+            if (!android.util.Patterns.EMAIL_ADDRESS.matcher(correo).matches()) {
+                Toast.makeText(requireContext(), "Ingrese un correo válido", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+
             val edad = edadStr.toIntOrNull()
             if (edad == null || edad <= 0 || edad > 120) {
                 Toast.makeText(requireContext(), "Ingrese una edad válida", Toast.LENGTH_SHORT).show()
