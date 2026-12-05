@@ -1,31 +1,23 @@
 package com.example.fimazaapp
 
-import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.fimazaapp.data.ReservaRepository
 import com.google.android.material.floatingactionbutton.FloatingActionButton
+import com.google.firebase.firestore.ListenerRegistration
 
 class ReservasFragment : Fragment() {
 
     private lateinit var adapter: ReservaAdapter
     private lateinit var tvVacio: TextView
-
-    private val nuevaReservaLauncher = registerForActivityResult(
-        ActivityResultContracts.StartActivityForResult()
-    ) { result ->
-        if (result.resultCode == Activity.RESULT_OK) {
-            cargarReservas()
-        }
-    }
+    private var listenerRegistration: ListenerRegistration? = null
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -48,23 +40,23 @@ class ReservasFragment : Fragment() {
         recyclerView.adapter = adapter
 
         fabNuevaReserva.setOnClickListener {
-            nuevaReservaLauncher.launch(Intent(requireContext(), NuevaReservaActivity::class.java))
+            startActivity(Intent(requireContext(), NuevaReservaActivity::class.java))
         }
 
-        cargarReservas()
         return view
     }
 
-    override fun onResume() {
-        super.onResume()
-        if (::adapter.isInitialized) {
-            cargarReservas()
+    override fun onStart() {
+        super.onStart()
+        listenerRegistration = ReservaRepository.escucharTodas { reservas ->
+            adapter.submitList(reservas)
+            tvVacio.visibility = if (reservas.isEmpty()) View.VISIBLE else View.GONE
         }
     }
 
-    private fun cargarReservas() {
-        val reservas = ReservaRepository.obtenerTodas()
-        adapter.submitList(reservas)
-        tvVacio.visibility = if (reservas.isEmpty()) View.VISIBLE else View.GONE
+    override fun onStop() {
+        super.onStop()
+        listenerRegistration?.remove()
+        listenerRegistration = null
     }
 }

@@ -119,31 +119,70 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Mensaje"
+                android:text="Celular"
                 android:textColor="#FFFFFF"
                 android:textSize="14sp"
                 android:layout_marginBottom="4dp" />
 
             <EditText
-                android:id="@+id/etMensaje"
+                android:id="@+id/etCelular"
                 android:layout_width="match_parent"
-                android:layout_height="120dp"
+                android:layout_height="wrap_content"
                 android:background="#111111"
                 android:textColor="#FFFFFF"
                 android:textColorHint="#666666"
-                android:hint="Escriba su mensaje"
-                android:gravity="top|start"
+                android:hint="9 dígitos"
+                android:inputType="phone"
+                android:maxLength="9"
+                android:padding="12dp"
+                android:layout_marginBottom="12dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Edad"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:layout_marginBottom="4dp" />
+
+            <EditText
+                android:id="@+id/etEdad"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="#111111"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#666666"
+                android:hint="Ingrese su edad"
+                android:inputType="number"
                 android:padding="12dp"
                 android:layout_marginBottom="16dp" />
 
-            <Button
-                android:id="@+id/btnEnviar"
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Enviar Mensaje"
-                android:backgroundTint="#C8F135"
-                android:textColor="#111111"
-                android:textStyle="bold" />
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnLimpiar"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Limpiar"
+                    android:backgroundTint="#444444"
+                    android:textColor="#FFFFFF"
+                    android:layout_marginEnd="8dp" />
+
+                <Button
+                    android:id="@+id/btnEnviar"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Enviar"
+                    android:backgroundTint="#C8F135"
+                    android:textColor="#111111"
+                    android:textStyle="bold" />
+
+            </LinearLayout>
 
         </LinearLayout>
 

@@ -1,56 +1,77 @@
 package com.example.fimazaapp.data
 
+import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.firestore.ListenerRegistration
+
 object ReservaRepository {
 
-    private val reservas = mutableListOf(
-        Reserva(
-            id = 1,
-            clienteNombre = "Ana Torres",
-            telefono = "987 654 321",
-            producto = "Fimaza Runner",
-            talla = 38,
-            fechaReserva = "2026-11-12",
-            cantidadPares = 1,
-            estadoReserva = EstadoReserva.CONFIRMADO,
-            puntoEntrega = "Tienda Fimaza Jockey Plaza",
-            latitud = -12.0847,
-            longitud = -76.9770
-        ),
-        Reserva(
-            id = 2,
-            clienteNombre = "Luis Ramírez",
-            telefono = "912 345 678",
-            producto = "Fimaza Street",
-            talla = 42,
-            fechaReserva = "2026-11-15",
-            cantidadPares = 2,
-            estadoReserva = EstadoReserva.PENDIENTE,
-            puntoEntrega = "Tienda Fimaza Miraflores",
-            latitud = -12.1219,
-            longitud = -77.0297
-        ),
-        Reserva(
-            id = 3,
-            clienteNombre = "Carla Mendoza",
-            telefono = "955 123 456",
-            producto = "Fimaza Retro",
-            talla = 36,
-            fechaReserva = "2026-11-08",
-            cantidadPares = 1,
-            estadoReserva = EstadoReserva.FINALIZADO,
-            puntoEntrega = "Tienda Fimaza Salaverry",
-            latitud = -12.0890,
-            longitud = -77.0520
-        )
-    )
+    private val collection = FirebaseFirestore.getInstance().collection("reservas")
 
-    fun obtenerTodas(): List<Reserva> = reservas.toList()
+    fun escucharTodas(onResult: (List<Reserva>) -> Unit): ListenerRegistration =
+        collection.addSnapshotListener { snapshot, _ ->
+            val lista = snapshot?.documents?.mapNotNull { doc ->
+                runCatching {
+                    Reserva(
+                        id            = doc.id,
+                        clienteNombre = doc.getString("clienteNombre") ?: "",
+                        telefono      = doc.getString("telefono") ?: "",
+                        producto      = doc.getString("producto") ?: "",
+                        talla         = (doc.getLong("talla") ?: 0).toInt(),
+                        fechaReserva  = doc.getString("fechaReserva") ?: "",
+                        cantidadPares = (doc.getLong("cantidadPares") ?: 0).toInt(),
+                        estadoReserva = EstadoReserva.valueOf(
+                            doc.getString("estadoReserva") ?: "PENDIENTE"
+                        ),
+                        puntoEntrega  = doc.getString("puntoEntrega") ?: "",
+                        latitud       = doc.getDouble("latitud") ?: 0.0,
+                        longitud      = doc.getDouble("longitud") ?: 0.0
+                    )
+                }.getOrNull()
+            } ?: emptyList()
+            onResult(lista)
+        }
 
-    fun obtenerPorId(id: Int): Reserva? = reservas.firstOrNull { it.id == id }
-
-    fun agregar(reserva: Reserva) {
-        reservas.add(0, reserva)
+    fun obtenerPorId(id: String, onResult: (Reserva?) -> Unit) {
+        collection.document(id).get()
+            .addOnSuccessListener { doc ->
+                if (!doc.exists()) { onResult(null); return@addOnSuccessListener }
+                val reserva = runCatching {
+                    Reserva(
+                        id            = doc.id,
+                        clienteNombre = doc.getString("clienteNombre") ?: "",
+                        telefono      = doc.getString("telefono") ?: "",
+                        producto      = doc.getString("producto") ?: "",
+                        talla         = (doc.getLong("talla") ?: 0).toInt(),
+                        fechaReserva  = doc.getString("fechaReserva") ?: "",
+                        cantidadPares = (doc.getLong("cantidadPares") ?: 0).toInt(),
+                        estadoReserva = EstadoReserva.valueOf(
+                            doc.getString("estadoReserva") ?: "PENDIENTE"
+                        ),
+                        puntoEntrega  = doc.getString("puntoEntrega") ?: "",
+                        latitud       = doc.getDouble("latitud") ?: 0.0,
+                        longitud      = doc.getDouble("longitud") ?: 0.0
+                    )
+                }.getOrNull()
+                onResult(reserva)
+            }
+            .addOnFailureListener { onResult(null) }
     }
 
-    fun siguienteId(): Int = (reservas.maxOfOrNull { it.id } ?: 0) + 1
+    fun agregar(reserva: Reserva, onSuccess: () -> Unit, onError: (Exception) -> Unit) {
+        val datos = hashMapOf(
+            "clienteNombre" to reserva.clienteNombre,
+            "telefono"      to reserva.telefono,
+            "producto"      to reserva.producto,
+            "talla"         to reserva.talla,
+            "fechaReserva"  to reserva.fechaReserva,
+            "cantidadPares" to reserva.cantidadPares,
+            "estadoReserva" to reserva.estadoReserva.name,
+            "puntoEntrega"  to reserva.puntoEntrega,
+            "latitud"       to reserva.latitud,
+            "longitud"      to reserva.longitud
+        )
+        collection.add(datos)
+            .addOnSuccessListener { onSuccess() }
+            .addOnFailureListener { onError(it) }
+    }
 }

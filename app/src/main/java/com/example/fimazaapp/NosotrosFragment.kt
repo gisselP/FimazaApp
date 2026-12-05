@@ -8,8 +8,13 @@ import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.fimazaapp.data.Integrante
+import com.google.android.gms.maps.CameraUpdateFactory
+import com.google.android.gms.maps.SupportMapFragment
+import com.google.android.gms.maps.model.LatLng
+import com.google.android.gms.maps.model.MarkerOptions
 
 class NosotrosFragment : Fragment() {
+
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -21,8 +26,6 @@ class NosotrosFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // Lista de integrantes. Completa aquí nombres y apellidos reales.
-        // Para usar una foto, pega la imagen en res/drawable y cambia R.drawable.ic_person.
         val integrantes = listOf(
             Integrante("Gissel", R.drawable.ic_person),
             Integrante("Francisco", R.drawable.ic_person),
@@ -32,5 +35,26 @@ class NosotrosFragment : Fragment() {
         val rv = view.findViewById<RecyclerView>(R.id.rvIntegrantes)
         rv.layoutManager = LinearLayoutManager(requireContext())
         rv.adapter = IntegranteAdapter(integrantes)
+
+        val ubicacion = LatLng(-11.8788, -77.0197)
+        val mapaFragment = SupportMapFragment.newInstance()
+        childFragmentManager.beginTransaction()
+            .replace(R.id.mapaContainer, mapaFragment)
+            .commit()
+
+        mapaFragment.getMapAsync { googleMap ->
+            googleMap.addMarker(
+                MarkerOptions()
+                    .position(ubicacion)
+                    .title("Tienda Fimaza")
+                    .snippet("Madreselvas 395, Carabayllo")
+            )
+            googleMap.moveCamera(CameraUpdateFactory.newLatLngZoom(ubicacion, 16f))
+            googleMap.uiSettings.isZoomControlsEnabled = false
+            googleMap.uiSettings.isScrollGesturesEnabled = false
+            googleMap.uiSettings.isZoomGesturesEnabled = false
+            googleMap.uiSettings.isTiltGesturesEnabled = false
+            googleMap.uiSettings.isRotateGesturesEnabled = false
+        }
     }
 }
