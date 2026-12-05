@@ -12,6 +12,7 @@ import com.google.android.gms.maps.CameraUpdateFactory
 import com.google.android.gms.maps.SupportMapFragment
 import com.google.android.gms.maps.model.LatLng
 import com.google.android.gms.maps.model.MarkerOptions
+import com.google.firebase.firestore.FirebaseFirestore
 
 class NosotrosFragment : Fragment() {
 
@@ -26,15 +27,19 @@ class NosotrosFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        val integrantes = listOf(
-            Integrante("Gissel", R.drawable.ic_person),
-            Integrante("Francisco", R.drawable.ic_person),
-            Integrante("José", R.drawable.ic_person)
-        )
-
         val rv = view.findViewById<RecyclerView>(R.id.rvIntegrantes)
         rv.layoutManager = LinearLayoutManager(requireContext())
-        rv.adapter = IntegranteAdapter(integrantes)
+
+        FirebaseFirestore.getInstance().collection("integrantes")
+            .get()
+            .addOnSuccessListener { docs ->
+                if (!isAdded) return@addOnSuccessListener
+                val lista = docs.mapNotNull { doc ->
+                    val nombre = doc.getString("nombre") ?: return@mapNotNull null
+                    Integrante(nombre, R.drawable.ic_person)
+                }
+                rv.adapter = IntegranteAdapter(lista)
+            }
 
         val ubicacion = LatLng(-11.8788, -77.0197)
         val mapaFragment = SupportMapFragment.newInstance()

@@ -55,7 +55,7 @@ class NuevaReservaActivity : AppCompatActivity() {
             PuntoEntrega("Tienda Fimaza Miraflores",   -12.1219, -77.0297),
             PuntoEntrega("Tienda Fimaza Salaverry",    -12.0890, -77.0520),
             PuntoEntrega("Tienda Fimaza Centro",       -12.0464, -77.0428),
-            PuntoEntrega("Tienda Fimaza San Miguel",   -12.0770, -77.0830)
+            PuntoEntrega("Tienda Fimaza Carabayllo",   -11.8788, -77.0197)
         )
 
         etProducto.setSimpleItems(productos.toTypedArray())
